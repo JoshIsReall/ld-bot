@@ -84,8 +84,8 @@ def send_notification(message, driver):
                 "MESSAGE_HERE", json.dumps(message)
             )
         )
-    except Exception as err:
-        logging.info(f"Failed to send notification: {message}. {str(err)}")
+    except Exception as err:  # noqa: BLE001
+        logging.info(f"Failed to send notification: {message}. {err!s}")
 
 
 def connect_to_webdriver():
@@ -108,7 +108,7 @@ def connect_to_webdriver():
     driver = webdriver.Firefox(options=firefox_options)
 
     # Test connection
-    driver.current_url
+    driver.current_url  # noqa: B018
     send_notification("Successfully launched firefox!", driver)
 
     return driver
@@ -217,7 +217,7 @@ def play_level(driver, steps):
         send_notification(f"step {step}", driver)
 
         # If it's an integer or float, sleep that amount of time
-        if isinstance(step, int) or isinstance(step, float):
+        if isinstance(step, (int, float)):
             time.sleep(step)
 
         # If it's a string, press that key
@@ -358,7 +358,7 @@ def detect_door(driver):
         if sys.platform == "win32":
             r, g, b = s.getpixel((x, y))
         elif sys.platform == "darwin":
-            r, g, b, a = s.getpixel((x, y))
+            r, g, b, _a = s.getpixel((x, y))
 
         send_notification(
             f"{ColorRGB(r, g, b)}{door} color is {r},{g},{b} {ColorRGB(r, g, b).OFF}",

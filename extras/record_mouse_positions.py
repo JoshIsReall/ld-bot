@@ -2,12 +2,13 @@
 # every 5s, print the mouse x/y position to console logs
 # after the 5s end, print a notification saying "move mouse to next position"
 
-import pyautogui
-import sys
 import os
-from selenium.webdriver.support.ui import WebDriverWait
-from selenium.webdriver.support import expected_conditions as EC
+import sys
+
+import pyautogui
 from selenium.webdriver.common.by import By
+from selenium.webdriver.support import expected_conditions as EC
+from selenium.webdriver.support.ui import WebDriverWait
 
 # Add parent directory to path so imports work
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))

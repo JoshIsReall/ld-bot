@@ -57,7 +57,7 @@ def level_tester(driver, dock_mode=False):
                 send_notification(f"step {step}", driver)
 
                 # If it's an integer or float, sleep that amount of time
-                if isinstance(step, int) or isinstance(step, float):
+                if isinstance(step, (int, float)):
                     time.sleep(step)
 
                 # If it's a string, press that key

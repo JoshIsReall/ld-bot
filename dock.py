@@ -1,7 +1,9 @@
 import rumps
-from hello import main 
+
+from hello import main
 from level_tester import level_tester
 from utils import connect_to_webdriver
+
 
 class AwesomeStatusBarApp(rumps.App):
 

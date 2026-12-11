@@ -1,5 +1,6 @@
-import pyautogui
 import logging
+
+import pyautogui
 
 logging.basicConfig(level=logging.INFO)
 

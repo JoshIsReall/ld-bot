@@ -1,10 +1,13 @@
-import pyautogui
-from utils import connect_to_webdriver
 import time
-from selenium.webdriver.support.ui import WebDriverWait
-from selenium.webdriver.support import expected_conditions as EC
+
+import pyautogui
 from selenium.webdriver.common.by import By
+from selenium.webdriver.support import expected_conditions as EC
+from selenium.webdriver.support.ui import WebDriverWait
+
 from level_timings import normalize_point
+from utils import connect_to_webdriver
+
 # import win32api
 # import win32con
 # from pywinauto import mouse
@@ -12,8 +15,6 @@ from level_timings import normalize_point
 
 driver = connect_to_webdriver()
 
-firefox_options.add_argument("-profile")
-firefox_options.add_argument("./FirefoxProfile")
 driver.get("https://poki.com/en/g/level-devil")
 fs_button = WebDriverWait(driver, 10).until(
     EC.presence_of_element_located((By.CSS_SELECTOR, "#fullscreen-button"))

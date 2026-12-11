@@ -1,16 +1,17 @@
-import pyautogui
 import logging
-from colorist import ColorRGB
 import os
 import sys
-from selenium.webdriver.support.ui import WebDriverWait
-from selenium.webdriver.support import expected_conditions as EC
+
+import pyautogui
+from colorist import ColorRGB
 from selenium.webdriver.common.by import By
+from selenium.webdriver.support import expected_conditions as EC
+from selenium.webdriver.support.ui import WebDriverWait
 
 # Add parent directory to path so imports work
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from level_timings import door_positions
-from utils import send_notification, connect_to_webdriver
+from utils import connect_to_webdriver, send_notification
 
 logging.basicConfig(level=logging.INFO)
 
